@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PulseLab – Camera heart rate estimate</title>
+<meta name="description" content="PulseLab estimates heart rate from your phone camera using PPG. Experimental wellness tool, not a medical device.">
+<meta name="theme-color" content="#0a1628">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#measure"><img src="favicon.svg" alt="" width="34" height="34"><span>PulseLab</span></a>
+  <nav aria-label="Main">
+    <a href="#measure">Measure</a><a href="#history">History</a><a href="#privacy">Privacy</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ===== MEASURE ===== -->
+<section id="measure" data-view>
+  <div class="grid">
+    <div class="card">
+      <div class="vid">
+        <video id="video" muted playsinline aria-label="Live camera preview"></video>
+        <p id="camHint" class="overlay">Camera is off</p>
+      </div>
+      <p class="row">Camera: <b id="camStatus">Off</b> <span class="sep"></span> Torch: <b id="torchStatus">–</b></p>
+      <ol class="guide">
+        <li>Press Start and allow camera access.</li>
+        <li>Cover the rear camera and flashlight fully with your fingertip.</li>
+        <li>Press lightly, keep your hand and finger still.</li>
+        <li>Stay still until the timer ends.</li>
+      </ol>
+    </div>
+
+    <div class="card center">
+      <svg id="heart" class="heart" viewBox="0 0 64 64" role="img" aria-label="Heartbeat icon"><path d="M32 54S8 40 8 24a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 16-24 30-24 30z"/></svg>
+      <div class="bpmwrap"><output id="bpm" aria-live="off">--</output><span>BPM</span></div>
+      <p id="status" class="status" role="status" aria-live="polite">Ready. Press Start.</p>
+      <div class="meterwrap"><span>Signal quality</span><b id="qtxt">–</b></div>
+      <div class="meter" aria-hidden="true"><i id="qbar"></i></div>
+      <progress id="prog" value="0" max="100" aria-label="Measurement progress"></progress>
+      <p class="row"><span id="elapsed">00:00</span> / <span id="total">00:30</span></p>
+      <label class="dur">Duration
+        <select id="dur"><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
+      </label>
+      <div class="btns">
+        <button id="btnStart" class="primary">Start</button>
+        <button id="btnStop" disabled>Stop</button>
+        <button id="btnRetry">Retry</button>
+      </div>
+      <div id="summary" class="summary" hidden></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row between"><h2>Live PPG waveform</h2><span class="tag">Camera-derived PPG, not an ECG</span></div>
+    <canvas id="wave" height="180" aria-label="Scrolling PPG waveform"></canvas>
+  </div>
+</section>
+
+<!-- ===== HISTORY ===== -->
+<section id="history" data-view hidden>
+  <div class="card">
+    <h2>Measurement history</h2>
+    <div id="hsum" class="stats"></div>
+    <canvas id="trend" height="140" aria-label="Average BPM trend"></canvas>
+    <div class="btns"><button id="btnCsv">Export CSV</button><button id="btnClear" class="danger">Clear history</button></div>
+    <div class="scroll">
+      <table><thead><tr><th>Date and time</th><th>Average BPM</th><th>Latest BPM</th><th>Duration</th><th>Quality</th></tr></thead><tbody id="hbody"></tbody></table>
+    </div>
+    <p id="hempty" class="mute">No measurements yet. Complete one on the Measure page.</p>
+  </div>
+</section>
+
+<!-- ===== PRIVACY ===== -->
+<section id="privacy" data-view hidden>
+  <div class="card prose">
+    <h2>Privacy</h2>
+    <p>Camera frames are processed on your device only. They are never recorded, saved or uploaded.</p>
+    <p>Your measurement history (time, BPM, duration, quality) is stored in this browser's local storage. You can export it as CSV or delete it any time from the History page.</p>
+    <p>PulseLab has no account, no backend and no analytics. Nothing leaves your device without your explicit action.</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" data-view hidden>
+  <div class="card prose">
+    <h2>How it works</h2>
+    <p>Each time your heart beats, the blood volume in your fingertip changes slightly. With the flashlight lit, the camera sees this as a tiny change in red-light brightness. PulseLab averages the red channel per frame, removes slow drift, filters noise, then finds the repeating rhythm with autocorrelation and peak detection.</p>
+    <p>A BPM value is shown only when the signal is strong and both methods agree. Otherwise you see "--" and advice to fix finger placement.</p>
+    <h2>Medical disclaimer</h2>
+    <p><b>PulseLab is an experimental wellness estimate, not a medical device.</b> It has not been clinically validated and must not be used for diagnosis, treatment or emergencies. It does not replace professional medical advice or certified equipment. If you feel unwell, contact a doctor or emergency services.</p>
+  </div>
+</section>
+</main>
+
+<footer><small>Experimental wellness estimate. Not a medical device.</small></footer>
+<script src="app.js"></script>
+</body>
+</html>

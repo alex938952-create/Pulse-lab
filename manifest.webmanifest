@@ -1,0 +1,1 @@
+{"name":"PulseLab","short_name":"PulseLab","description":"Camera-based PPG heart rate estimate (experimental wellness tool)","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#07111f","theme_color":"#0a1628","icons":[{"src":"favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
